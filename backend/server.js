@@ -1,11 +1,13 @@
 
 require('dotenv').config();
-
+const parcelEmitter = require('../events/parcelEmitter');
 const express = require('express');
 const connectDB = require('./config/db');
 const requestLogger = require('./middleware/requestLogger');
 const hubRoutes = require('./routes/hubRoutes');
 const authRoutes = require('./routes/authRoutes');
+
+require('./events/parcelListener');
 
 const app = express();
 
@@ -16,6 +18,8 @@ app.use(requestLogger);
 // Auth routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/hubs', hubRoutes);
+app.use('/api/v1/parcels', parcelRoutes);
+
 
 // 404 handler
 app.use((req, res) => {
