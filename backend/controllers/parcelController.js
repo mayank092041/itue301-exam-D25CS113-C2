@@ -75,8 +75,8 @@ const getMyParcels = async (req, res, next) => {
         const parcels = await Parcel.find({
             customerId: req.user.id
         })
-        .populate('originHubId', 'name city pincode')
-        .sort({ createdAt: -1 });
+            .populate('originHubId', 'name city pincode')
+            .sort({ createdAt: -1 });
 
         res.status(200).json({
             count: parcels.length,
@@ -169,12 +169,28 @@ const updateParcelStatus = async (req, res, next) => {
         next(error);
     }
 };
+const getAllParcels = async (req, res, next) => {
+    try {
+        const parcels = await Parcel.find()
+            .populate('customerId', 'name email phone')
+            .populate('originHubId', 'name city pincode')
+            .sort({ createdAt: -1 });
 
+        res.status(200).json({
+            count: parcels.length,
+            parcels
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
 
 // Export functions
 module.exports = {
     bookParcel,
     getMyParcels,
+    getAllParcels,
     cancelParcel,
     updateParcelStatus
 };

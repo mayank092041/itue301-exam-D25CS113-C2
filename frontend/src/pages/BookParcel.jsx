@@ -101,7 +101,14 @@ function BookParcel() {
 
                 <div>
                     <span>Welcome, {customer?.name}</span>
-                    <button onClick={handleLogout}>Logout</button>
+
+                    <button onClick={() => navigate('/parcels')}>
+                        My Parcels
+                    </button>
+
+                    <button onClick={handleLogout}>
+                        Logout
+                    </button>
                 </div>
             </nav>
 

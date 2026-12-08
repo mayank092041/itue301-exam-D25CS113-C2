@@ -1,14 +1,22 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from 'react-router-dom';
 
 import Login from './pages/Login';
 import Register from './pages/Register';
 import BookParcel from './pages/BookParcel';
+import MyParcels from './pages/MyParcels';
+
 import ProtectedRoute from './components/ProtectedRoute';
 
-function AgentPage() {
-    return <h1>Agent Dashboard - Coming Soon</h1>;
-}
+// Load Agent Panel only when required
+const AgentPanel = lazy(() => import('./pages/AgentPanel'));
 
 function App() {
 
@@ -42,10 +50,25 @@ function App() {
                 />
 
                 <Route
+                    path="/parcels"
+                    element={
+                        <ProtectedRoute allowedRoles={['customer']}>
+                            <MyParcels />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
                     path="/agent"
                     element={
                         <ProtectedRoute allowedRoles={['agent']}>
-                            <AgentPage />
+                            <Suspense fallback={
+                                <div className="loading-message">
+                                    Loading Agent Panel...
+                                </div>
+                            }>
+                                <AgentPanel />
+                            </Suspense>
                         </ProtectedRoute>
                     }
                 />
