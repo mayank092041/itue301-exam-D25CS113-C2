@@ -1,15 +1,19 @@
 
 require('dotenv').config();
-const parcelEmitter = require('../events/parcelEmitter');
 const express = require('express');
 const connectDB = require('./config/db');
 const requestLogger = require('./middleware/requestLogger');
-const hubRoutes = require('./routes/hubRoutes');
 const authRoutes = require('./routes/authRoutes');
+const hubRoutes = require('./routes/hubRoutes');
+const parcelRoutes = require('./routes/parcelRoutes');
+const cors = require('cors');
 
 require('./events/parcelListener');
 
 const app = express();
+app.use(cors({
+    origin: 'http://localhost:5173'
+}));
 
 // Middleware
 app.use(express.json());
