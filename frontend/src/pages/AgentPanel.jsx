@@ -18,8 +18,16 @@ function AgentPanel() {
     const [parcels, setParcels] = useState([]);
     const [selectedStatuses, setSelectedStatuses] = useState({});
 
+    const [hubForm, setHubForm] = useState({
+        name: '',
+        city: '',
+        pincode: '',
+        isOperational: true
+    });
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [addingHub, setAddingHub] = useState(false);
 
     const { customer, logout } = useAuth();
     const navigate = useNavigate();
@@ -59,6 +67,36 @@ function AgentPanel() {
         fetchData();
     }, []);
 
+    // Add new hub
+    const handleAddHub = async (e) => {
+        e.preventDefault();
+
+        try {
+            setAddingHub(true);
+            setError('');
+
+            await api.post('/hubs', hubForm);
+
+            alert('Hub added successfully');
+
+            setHubForm({
+                name: '',
+                city: '',
+                pincode: '',
+                isOperational: true
+            });
+
+            await fetchData();
+
+        } catch (err) {
+            setError(
+                err.response?.data?.message || 'Unable to add hub'
+            );
+        } finally {
+            setAddingHub(false);
+        }
+    };
+
     // Toggle hub operational status
     const handleHubToggle = async (id) => {
         try {
@@ -68,9 +106,7 @@ function AgentPanel() {
 
             setHubs((previousHubs) =>
                 previousHubs.map((hub) =>
-                    hub._id === id
-                        ? updatedHub
-                        : hub
+                    hub._id === id ? updatedHub : hub
                 )
             );
 
@@ -93,7 +129,10 @@ function AgentPanel() {
             setParcels((previousParcels) =>
                 previousParcels.map((parcel) =>
                     parcel._id === id
-                        ? { ...parcel, status: response.data.parcel.status }
+                        ? {
+                            ...parcel,
+                            status: response.data.parcel.status
+                        }
                         : parcel
                 )
             );
@@ -107,25 +146,32 @@ function AgentPanel() {
         }
     };
 
+    // Logout
     const handleLogout = () => {
         logout();
         navigate('/login');
     };
 
     if (loading) {
-        return <div className="loading-message">Loading Agent Panel...</div>;
+        return (
+            <div className="loading-message">
+                Loading Agent Panel...
+            </div>
+        );
     }
 
     return (
         <div className="dashboard">
 
             <nav className="navbar">
+
                 <h2>SwiftParcel Agent</h2>
 
                 <div>
                     <span>Welcome, {customer?.name}</span>
                     <button onClick={handleLogout}>Logout</button>
                 </div>
+
             </nav>
 
             <div className="agent-content">
@@ -135,47 +181,128 @@ function AgentPanel() {
                     <p>Manage courier hubs and parcel deliveries.</p>
                 </div>
 
-                {error && <div className="error">{error}</div>}
+                {error && (
+                    <div className="error">{error}</div>
+                )}
+
+                {/* ADD HUB FORM */}
+                <section className="agent-section">
+
+                    <h2>Add New Hub</h2>
+
+                    <form
+                        className="hub-form"
+                        onSubmit={handleAddHub}
+                    >
+
+                        <input
+                            type="text"
+                            placeholder="Hub Name"
+                            value={hubForm.name}
+                            onChange={(e) =>
+                                setHubForm({
+                                    ...hubForm,
+                                    name: e.target.value
+                                })
+                            }
+                            required
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="City"
+                            value={hubForm.city}
+                            onChange={(e) =>
+                                setHubForm({
+                                    ...hubForm,
+                                    city: e.target.value
+                                })
+                            }
+                            required
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="6-digit Pincode"
+                            value={hubForm.pincode}
+                            onChange={(e) =>
+                                setHubForm({
+                                    ...hubForm,
+                                    pincode: e.target.value
+                                })
+                            }
+                            pattern="[0-9]{6}"
+                            maxLength={6}
+                            required
+                        />
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={hubForm.isOperational}
+                                onChange={(e) =>
+                                    setHubForm({
+                                        ...hubForm,
+                                        isOperational: e.target.checked
+                                    })
+                                }
+                            />
+                            Operational
+                        </label>
+
+                        <button type="submit" disabled={addingHub}>
+                            {addingHub ? 'Adding...' : 'Add Hub'}
+                        </button>
+
+                    </form>
+
+                </section>
 
                 {/* HUB MANAGEMENT */}
                 <section className="agent-section">
 
-                    <h2>Courier Hubs</h2>
+                    <h2>Courier Hubs ({hubs.length})</h2>
 
-                    <div className="hub-grid">
+                    {hubs.length === 0 ? (
+                        <p>No hubs available.</p>
+                    ) : (
 
-                        {hubs.map((hub) => (
+                        <div className="hub-grid">
 
-                            <div className="hub-card" key={hub._id}>
+                            {hubs.map((hub) => (
 
-                                <h3>{hub.name}</h3>
+                                <div className="hub-card" key={hub._id}>
 
-                                <p>City: {hub.city}</p>
-                                <p>Pincode: {hub.pincode}</p>
+                                    <h3>{hub.name}</h3>
 
-                                <span className={
-                                    hub.isOperational
-                                        ? 'hub-active'
-                                        : 'hub-inactive'
-                                }>
-                                    {hub.isOperational
-                                        ? 'Operational'
-                                        : 'Not Operational'}
-                                </span>
+                                    <p>City: {hub.city}</p>
+                                    <p>Pincode: {hub.pincode}</p>
 
-                                <button
-                                    onClick={() => handleHubToggle(hub._id)}
-                                >
-                                    {hub.isOperational
-                                        ? 'Deactivate Hub'
-                                        : 'Activate Hub'}
-                                </button>
+                                    <span className={
+                                        hub.isOperational
+                                            ? 'hub-active'
+                                            : 'hub-inactive'
+                                    }>
+                                        {hub.isOperational
+                                            ? 'Operational'
+                                            : 'Not Operational'}
+                                    </span>
 
-                            </div>
+                                    <button
+                                        onClick={() => handleHubToggle(hub._id)}
+                                    >
+                                        {hub.isOperational
+                                            ? 'Deactivate Hub'
+                                            : 'Activate Hub'}
+                                    </button>
 
-                        ))}
+                                </div>
 
-                    </div>
+                            ))}
+
+                        </div>
+
+                    )}
 
                 </section>
 
@@ -192,7 +319,10 @@ function AgentPanel() {
 
                             {parcels.map((parcel) => (
 
-                                <div className="agent-parcel-card" key={parcel._id}>
+                                <div
+                                    className="agent-parcel-card"
+                                    key={parcel._id}
+                                >
 
                                     <h3>{parcel.trackingId}</h3>
 
@@ -230,10 +360,15 @@ function AgentPanel() {
 
                                     </div>
 
-                                    <label>Update Delivery Status</label>
+                                    <label>
+                                        Update Delivery Status
+                                    </label>
 
                                     <select
-                                        value={selectedStatuses[parcel._id] || parcel.status}
+                                        value={
+                                            selectedStatuses[parcel._id] ||
+                                            parcel.status
+                                        }
                                         onChange={(e) =>
                                             setSelectedStatuses((previous) => ({
                                                 ...previous,
@@ -241,17 +376,25 @@ function AgentPanel() {
                                             }))
                                         }
                                     >
+
                                         {statuses.map((status) => (
-                                            <option key={status} value={status}>
+                                            <option
+                                                key={status}
+                                                value={status}
+                                            >
                                                 {status.replaceAll('-', ' ')}
                                             </option>
                                         ))}
+
                                     </select>
 
                                     <button
-                                        onClick={() => handleStatusUpdate(parcel._id)}
+                                        onClick={() =>
+                                            handleStatusUpdate(parcel._id)
+                                        }
                                         disabled={
-                                            selectedStatuses[parcel._id] === parcel.status
+                                            selectedStatuses[parcel._id] ===
+                                            parcel.status
                                         }
                                     >
                                         Update Status

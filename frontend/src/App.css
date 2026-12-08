@@ -465,3 +465,437 @@ body {
     text-align: center;
     font-size: 18px;
 }
+
+/* ============================= */
+/* AGENT DASHBOARD */
+/* ============================= */
+
+.agent-content {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.agent-content .page-heading {
+    margin-bottom: 28px;
+}
+
+.agent-content .page-heading h1 {
+    font-size: 32px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.agent-content .page-heading p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* ============================= */
+/* AGENT SECTIONS */
+/* ============================= */
+
+.agent-section {
+    background: #ffffff;
+    padding: 28px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.agent-section h2 {
+    color: #1e293b;
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+/* ============================= */
+/* ADD HUB FORM */
+/* ============================= */
+
+.hub-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: center;
+}
+
+.hub-form input[type="text"] {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.hub-form input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.hub-form label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #334155;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.hub-form input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.hub-form button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hub-form button:hover {
+    background: #1d4ed8;
+}
+
+.hub-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================= */
+/* HUB CARDS */
+/* ============================= */
+
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.hub-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.hub-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.07);
+}
+
+.hub-card h3 {
+    color: #1e40af;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.hub-card p {
+    color: #475569;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.hub-active,
+.hub-inactive {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 10px 0 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hub-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.hub-inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.hub-card button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hub-card button:hover {
+    background: #1d4ed8;
+}
+
+/* ============================= */
+/* AGENT PARCEL CARDS */
+/* ============================= */
+
+.agent-parcel-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.agent-parcel-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    background: #ffffff;
+}
+
+.agent-parcel-card h3 {
+    color: #1e40af;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.agent-parcel-card .parcel-details {
+    margin-bottom: 18px;
+}
+
+.agent-parcel-card label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.agent-parcel-card select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    background: white;
+}
+
+.agent-parcel-card button {
+    width: 100%;
+    padding: 11px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.agent-parcel-card button:hover {
+    background: #1d4ed8;
+}
+
+.agent-parcel-card button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+@media (max-width: 900px) {
+    .hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hub-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .agent-parcel-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .agent-content {
+        padding: 0 15px;
+    }
+
+    .agent-section {
+        padding: 18px;
+    }
+
+    .hub-grid,
+    .hub-form,
+    .agent-parcel-list {
+        grid-template-columns: 1fr;
+    }
+
+    .agent-section h2 {
+        font-size: 21px;
+    }
+}
+
+/* ============================= */
+/* LOGIN PAGE */
+/* ============================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe, #f8fafc);
+    box-sizing: border-box;
+}
+
+/* Login Card */
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(30, 64, 175, 0.10);
+    box-sizing: border-box;
+}
+
+/* Heading */
+
+.auth-card h1 {
+    text-align: center;
+    color: #1e40af;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.auth-card > p:first-of-type {
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+/* Labels */
+
+.auth-card label {
+    display: block;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+
+.auth-card input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #1e293b;
+    background: #ffffff;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.auth-card input::placeholder {
+    color: #94a3b8;
+}
+
+.auth-card input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Login Button */
+
+.auth-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-card button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.auth-card button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Register Link */
+
+.auth-card > p:last-child {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 25px;
+    margin-bottom: 0;
+}
+
+.auth-card a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-card a:hover {
+    color: #1e40af;
+    text-decoration: underline;
+}
+
+/* Login Error */
+
+.auth-card .error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 11px 13px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 27px;
+    }
+}

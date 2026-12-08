@@ -64,8 +64,31 @@ const toggleHubStatus = async (req, res, next) => {
         next(error);
     }
 };
+const addHub = async (req, res, next) => {
+    try {
+        const { name, city, pincode, isOperational } = req.body;
 
+        const hub = await Hub.create({
+            name,
+            city,
+            pincode,
+            isOperational: isOperational ?? true
+        });
+
+        // Clear cached hubs
+        cache.del('hubs');
+
+        res.status(201).json({
+            message: 'Hub added successfully',
+            hub
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
 module.exports = {
     getHubs,
-    toggleHubStatus
+    toggleHubStatus,
+    addHub
 };

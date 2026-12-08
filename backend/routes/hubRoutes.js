@@ -5,7 +5,8 @@ const router = express.Router();
 
 const {
     getHubs,
-    toggleHubStatus
+    toggleHubStatus,
+    addHub
 } = require('../controllers/hubController');
 
 const authGuard = require('../middleware/authGuard');
@@ -21,5 +22,5 @@ router.patch(
     authorize('agent'),
     toggleHubStatus
 );
-
+router.post('/', authGuard, authorize('agent'), addHub);
 module.exports = router;
